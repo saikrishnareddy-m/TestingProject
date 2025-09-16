@@ -1,0 +1,196 @@
+# Role-Based Access Control for QuickBooks MCP
+# Defines role permissions for QuickBooks Online financial and business tools
+
+roles:
+  # C-Suite: Full access to all QuickBooks functionality
+  c_suite:
+    qbo_tools: ["*"]   # Wildcard grants access to all tools
+    description: "Executive level with full QuickBooks access"
+
+  # Senior Management: Comprehensive financial oversight
+  senior_management:
+    qbo_tools:
+      # All query capabilities for business intelligence
+      - quickbooks_query
+      
+      # Financial dashboards and reporting
+      - qbo_financial_summary
+      
+      # Direct access patterns for common needs
+      - "Select * from Invoice"
+      - "Select * from Customer" 
+      - "Select * from Payment"
+      - "Select * from Bill"
+      - "Select * from Purchase"
+      - "Select * from Account"
+      - "Select * from Item"
+      - "Select * from Vendor"
+    description: "Senior management with full financial oversight and reporting"
+
+  # Management: Financial operations and oversight
+  management:
+    qbo_tools:
+      # Core query access
+      - quickbooks_query
+      
+      # Financial summary access
+      - qbo_financial_summary
+      
+      # Specific query patterns for operations
+      - "Select * from Invoice where Balance > 0"    # Unpaid invoices
+      - "Select * from Invoice"                       # All invoices
+      - "Select * from Customer where Active = true"  # Active customers
+      - "Select * from Payment"                       # Payment tracking
+      - "Select * from Bill where Balance > 0"       # Unpaid bills
+      - "Select * from Account"                       # Account information
+    description: "Middle management with operational financial access"
+
+  # Finance: Financial data specialist access
+  finance:
+    qbo_tools:
+      # Full query access for financial analysis
+      - quickbooks_query
+      
+      # Financial reporting
+      - qbo_financial_summary
+      
+      # All financial entity access
+      - "Select * from Invoice"
+      - "Select * from Payment" 
+      - "Select * from Bill"
+      - "Select * from Purchase"
+      - "Select * from Account"
+      - "Select * from Customer"
+      - "Select * from Vendor"
+    description: "Finance team with comprehensive financial data access"
+
+  # Accounting: Core accounting functions
+  accounting:
+    qbo_tools:
+      # Query access for accounting operations
+      - quickbooks_query
+      
+      # Key accounting entities
+      - "Select * from Invoice"
+      - "Select * from Bill"
+      - "Select * from Payment"
+      - "Select * from Account"
+      - "Select * from Purchase"
+    description: "Accounting team with core financial transaction access"
+
+  # Sales: Customer and invoice focused access
+  sales:
+    qbo_tools:
+      # Limited query access
+      - quickbooks_query
+      
+      # Sales-focused queries
+      - "Select * from Customer"
+      - "Select * from Invoice"
+      - "Select * from Payment"
+      - "Select * from Item"
+    description: "Sales team with customer and revenue focus"
+
+  # Project Manager: Project and client related access
+  project_manager:
+    qbo_tools:
+      # Basic query access
+      - quickbooks_query
+      
+      # Project-relevant queries
+      - "Select * from Customer where Active = true"
+      - "Select * from Invoice"
+      - "Select * from Item"
+    description: "Project managers with client and invoice access"
+
+  # Employee: Limited operational access
+  employee:
+    qbo_tools:
+      # Very limited query access
+      - quickbooks_query
+      
+      # Basic operational queries only
+      - "Select * from Customer where Active = true"
+      - "Select * from Item where Active = true"
+    description: "General employees with minimal QuickBooks access"
+
+  # Contractor: Minimal access for external workers
+  contractor:
+    qbo_tools:
+      # Extremely limited access
+      - "Select * from Customer where Active = true"
+    description: "External contractors with very limited access"
+
+  # Auditor: Read-only comprehensive access for auditing
+  auditor:
+    qbo_tools:
+      # Full read access for auditing purposes
+      - quickbooks_query
+      - qbo_financial_summary
+      
+      # All entities for audit trail
+      - "Select * from Invoice"
+      - "Select * from Payment"
+      - "Select * from Bill" 
+      - "Select * from Purchase"
+      - "Select * from Account"
+      - "Select * from Customer"
+      - "Select * from Vendor"
+      - "Select * from Item"
+    description: "Auditors with comprehensive read-only access"
+
+  # Analyst: Business intelligence and reporting focus
+  analyst:
+    qbo_tools:
+      # Query access for analysis
+      - quickbooks_query
+      - qbo_financial_summary
+      
+      # Analytical query patterns
+      - "Select * from Invoice"
+      - "Select * from Customer"
+      - "Select * from Payment"
+      - "Select * from Account"
+      - "Select * from Purchase"
+    description: "Business analysts with reporting and analysis access"
+
+# Query pattern categories for reference
+query_categories:
+  financial_reporting:
+    - "Select * from Invoice"
+    - "Select * from Payment"
+    - "Select * from Bill"
+    - "Select * from Purchase"
+    - "Select * from Account"
+  
+  customer_management:
+    - "Select * from Customer"
+    - "Select * from Invoice where CustomerRef = '{}'"
+    - "Select * from Payment where CustomerRef = '{}'"
+  
+  inventory_management:
+    - "Select * from Item"
+    - "Select * from Item where Active = true"
+    - "Select * from Item where Type = 'Inventory'"
+  
+  vendor_management:
+    - "Select * from Vendor"
+    - "Select * from Bill where VendorRef = '{}'"
+  
+  cash_flow:
+    - "Select * from Invoice where Balance > 0"
+    - "Select * from Bill where Balance > 0"
+    - "Select * from Payment"
+  
+  audit_trail:
+    - "Select * from *"  # Comprehensive access for auditing
+
+# Common business intelligence queries
+common_queries:
+  unpaid_invoices: "Select * from Invoice where Balance > 0"
+  recent_sales: "Select * from Invoice where TxnDate >= '{}'"
+  active_customers: "Select * from Customer where Active = true"
+  overdue_invoices: "Select * from Invoice where Balance > 0 and DueDate < '{}'"
+  monthly_expenses: "Select * from Purchase where TxnDate >= '{}'"
+  vendor_bills: "Select * from Bill where Balance > 0"
+  payment_history: "Select * from Payment where TxnDate >= '{}'"

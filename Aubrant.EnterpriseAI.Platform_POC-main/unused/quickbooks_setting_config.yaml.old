@@ -1,0 +1,19 @@
+# Settings Config - General settings for QuickBooks MCP
+
+qbo:
+  connection:
+    timeout: 30
+    retry_attempts: 3
+    retry_backoff: 2
+    rate_limits:
+      requests_per_minute: 200   # QBO allows higher API limits
+      burst_limit: 20
+
+  # features:
+  #   caching: true
+  #   cache_ttl: 600               # 10 minutes
+  #   real_time_sync: true         # Recommended for finance data
+
+  # data_processing:
+  #   pii_fields: ["customer.DisplayName", "customer.PrimaryEmailAddr"]
+  #   sensitive_fields: ["Invoice.TotalAmt", "Payment.TotalAmt"]

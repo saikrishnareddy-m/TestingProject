@@ -1,0 +1,153 @@
+{
+  "harvest_examples": {
+    "description": "Harvest MCP Server RBAC Examples",
+    "base_url": "http://localhost:3000",
+    "examples": [
+      {
+        "name": "Get User Permissions",
+        "method": "POST",
+        "body": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "tools/call",
+          "params": {
+            "name": "get_user_permissions"
+          }
+        },
+        "description": "Get current user's permissions and access summary"
+      },
+      {
+        "name": "List Available Roles",
+        "method": "POST",
+        "body": {
+          "jsonrpc": "2.0",
+          "id": 2,
+          "method": "tools/call",
+          "params": {
+            "name": "list_available_roles"
+          }
+        },
+        "description": "List all available roles in the system"
+      },
+      {
+        "name": "List Time Entries (Allowed for most roles)",
+        "method": "POST",
+        "body": {
+          "jsonrpc": "2.0",
+          "id": 3,
+          "method": "tools/call",
+          "params": {
+            "name": "list_time_entries"
+          }
+        },
+        "description": "Should work for management, employee, etc."
+      },
+      {
+        "name": "List Invoices (Restricted)",
+        "method": "POST",
+        "body": {
+          "jsonrpc": "2.0",
+          "id": 4,
+          "method": "tools/call",
+          "params": {
+            "name": "list_invoices"
+          }
+        },
+        "description": "Only works for c_suite, senior_management, management, finance"
+      },
+      {
+        "name": "List Users (Highly Restricted)",
+        "method": "POST",
+        "body": {
+          "jsonrpc": "2.0",
+          "id": 5,
+          "method": "tools/call",
+          "params": {
+            "name": "list_users"
+          }
+        },
+        "description": "Only works for c_suite, senior_management, hr"
+      }
+    ]
+  },
+  "quickbooks_examples": {
+    "description": "QuickBooks MCP Server RBAC Examples",
+    "base_url": "http://localhost:3001",
+    "examples": [
+      {
+        "name": "Get QBO User Permissions",
+        "method": "POST",
+        "body": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "tools/call",
+          "params": {
+            "name": "get_qbo_user_permissions"
+          }
+        },
+        "description": "Get current user's QuickBooks permissions"
+      },
+      {
+        "name": "List Allowed Queries",
+        "method": "POST",
+        "body": {
+          "jsonrpc": "2.0",
+          "id": 2,
+          "method": "tools/call",
+          "params": {
+            "name": "get_allowed_queries"
+          }
+        },
+        "description": "Get list of queries allowed for current role"
+      },
+      {
+        "name": "Query Invoices (Finance/Management)",
+        "method": "POST",
+        "body": {
+          "jsonrpc": "2.0",
+          "id": 3,
+          "method": "tools/call",
+          "params": {
+            "name": "quickbooks_query",
+            "arguments": {
+              "query": "Select * from Invoice"
+            }
+          }
+        },
+        "description": "Should work for finance, management, c_suite roles"
+      },
+      {
+        "name": "Query Customers (Sales/Finance)",
+        "method": "POST",
+        "body": {
+          "jsonrpc": "2.0",
+          "id": 4,
+          "method": "tools/call",
+          "params": {
+            "name": "quickbooks_query",
+            "arguments": {
+              "query": "Select * from Customer"
+            }
+          }
+        },
+        "description": "Should work for sales, finance, management roles"
+      },
+      {
+        "name": "Validate Query Access",
+        "method": "POST",
+        "body": {
+          "jsonrpc": "2.0",
+          "id": 5,
+          "method": "tools/call",
+          "params": {
+            "name": "validate_query_access",
+            "arguments": {
+              "query": "Select * from Account"
+            }
+          }
+        },
+        "description": "Check if current role can access Account data"
+      }
+    ]
+  }
+}

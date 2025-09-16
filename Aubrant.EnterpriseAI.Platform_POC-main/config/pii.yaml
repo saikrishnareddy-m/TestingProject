@@ -1,0 +1,47 @@
+# Central PII Configuration File
+# This file defines PII levels and fields for all MCP services.
+
+harvest:
+  pii_levels:
+    high:
+      fields:
+        - password
+        - ssn
+        - credit_card
+        - bank_account
+        - api_key
+        - token
+    medium:
+      fields:
+        - email
+        - telephone
+        - address
+        - salary
+        - hourly_rate
+        - billable_rate
+
+quickbooks:
+  pii_levels:
+    high:
+      fields:
+        - ssn
+        - tax_id
+        - bank_account_number
+        - credit_card_number
+        - routing_number
+        - api_key
+        - access_token
+        - refresh_token
+    medium:
+      fields:
+        - email
+        - phone_number
+        - billing_address
+        - shipping_address
+        - invoice_total
+        - payment_amount
+        - salary
+        - wages
+        - AllowIPNPayment
+        - PrimaryEmailAddr
+        - Address

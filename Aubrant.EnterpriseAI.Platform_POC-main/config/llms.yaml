@@ -1,0 +1,17 @@
+# LLM Configuration File
+# Define various LLM providers and their models
+
+default_llm: "ollama_llama3" # The default LLM to use if no specific intent or selection
+
+llms:
+  ollama_llama3:
+    api_url: "http://localhost:11434/api/generate"
+    model_name: "llama3"
+    description: "Local Llama3 model via Ollama"
+
+  # Example for another LLM (e.g., OpenAI)
+  # openai_gpt4:
+  #   api_url: "https://api.openai.com/v1/chat/completions"
+  #   model_name: "gpt-4"
+  #   api_key_env: "OPENAI_API_KEY" # Environment variable name for API key
+  #   description: "OpenAI GPT-4 model"

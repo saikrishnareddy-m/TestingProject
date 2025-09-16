@@ -1,0 +1,29 @@
+# Simplified PII Configuration
+# Defines only levels and fields
+
+pii_levels:
+  high:
+    fields:
+      - password
+      - ssn
+      - credit_card
+      - bank_account
+      - api_key
+      - token
+
+  medium:
+    fields:
+      - email
+      - telephone
+      - address
+      - salary
+      - hourly_rate
+      - billable_rate
+
+  # low:
+  #   fields:
+  #     - name
+  #     - company_name
+  #     - job_title
+  #     - department
+  #     - project_name

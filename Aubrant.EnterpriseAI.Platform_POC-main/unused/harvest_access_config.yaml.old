@@ -1,0 +1,197 @@
+# Role-Based Access Control for Harvest MCP
+# Defines role permissions for Harvest time tracking and project management tools
+
+roles:
+  # C-Suite: Full access to all Harvest functionality
+  c_suite:
+    harvest_tools: ["*"]   # Wildcard grants access to all tools
+    description: "Executive level with full Harvest access"
+
+  # Senior Management: Comprehensive business oversight access
+  senior_management:
+    harvest_tools:
+      # User management
+      - list_users
+      - get_user_details
+      
+      # Time tracking oversight
+      - list_time_entries
+      - get_unsubmitted_timesheets
+      
+      # Project and client management
+      - list_projects
+      - get_project_details
+      - list_clients
+      - get_client_details
+      - list_tasks
+      
+      # Invoice management (comprehensive)
+      - list_invoices
+      - get_invoice_details
+      - list_recent_invoices
+      - list_unpaid_invoices
+      - get_invoice_summary
+      
+      # Timer management
+      - start_timer
+      - stop_timer
+    description: "Senior management with full project and financial oversight"
+
+  # Management: Project oversight and team management
+  management:
+    harvest_tools:
+      # Time tracking management
+      - list_time_entries
+      - create_time_entry
+      - get_unsubmitted_timesheets
+      
+      # Project management
+      - list_projects
+      - get_project_details
+      - list_tasks
+      
+      # Client information
+      - list_clients
+      - get_client_details
+      
+      # Basic invoice access
+      - list_invoices
+      - get_invoice_details
+      
+      # Timer management
+      - start_timer
+      - stop_timer
+    description: "Middle management with project oversight capabilities"
+
+  # Project Manager: Project-focused access
+  project_manager:
+    harvest_tools:
+      # Time tracking for projects
+      - list_time_entries
+      - create_time_entry
+      - get_unsubmitted_timesheets
+      
+      # Project management
+      - list_projects
+      - get_project_details
+      - list_tasks
+      
+      # Client information (read-only)
+      - list_clients
+      - get_client_details
+      
+      # Timer management
+      - start_timer
+      - stop_timer
+    description: "Project managers with team time tracking oversight"
+
+  # Team Lead: Limited oversight with team focus
+  team_lead:
+    harvest_tools:
+      # Time tracking
+      - list_time_entries
+      - create_time_entry
+      
+      # Project information
+      - list_projects
+      - list_tasks
+      
+      # Timer management
+      - start_timer
+      - stop_timer
+    description: "Team leads with limited oversight capabilities"
+
+  # Employee: Basic time tracking functionality
+  employee:
+    harvest_tools:
+      # Personal time tracking
+      - list_time_entries     # Can view their own entries
+      - create_time_entry
+      
+      # Project information (read-only)
+      - list_projects
+      - list_tasks
+      
+      # Timer management
+      - start_timer
+      - stop_timer
+    description: "Standard employees with basic time tracking"
+
+  # Contractor: Minimal access for external workers
+  contractor:
+    harvest_tools:
+      # Basic time tracking only
+      - create_time_entry
+      - list_time_entries     # Limited to own entries
+      
+      # Timer management
+      - start_timer
+      - stop_timer
+    description: "External contractors with minimal access"
+
+  # Finance: Invoice and financial data focus
+  finance:
+    harvest_tools:
+      # Invoice management (comprehensive)
+      - list_invoices
+      - get_invoice_details
+      - list_recent_invoices
+      - list_unpaid_invoices
+      - get_invoice_summary
+      
+      # Client information
+      - list_clients
+      - get_client_details
+      
+      # Project information for billing
+      - list_projects
+      - get_project_details
+      
+      # Time entries for billing verification
+      - list_time_entries
+    description: "Finance team with invoice and billing focus"
+
+  # HR: User and time management focus
+  hr:
+    harvest_tools:
+      # User management
+      - list_users
+      - get_user_details
+      
+      # Time tracking oversight
+      - list_time_entries
+      - get_unsubmitted_timesheets
+      
+      # Project information
+      - list_projects
+      - list_tasks
+    description: "HR team with user and time tracking oversight"
+
+# Tool categories for reference
+tool_categories:
+  time_tracking:
+    - list_time_entries
+    - create_time_entry
+    - get_unsubmitted_timesheets
+    - start_timer
+    - stop_timer
+  
+  project_management:
+    - list_projects
+    - get_project_details
+    - list_tasks
+  
+  client_management:
+    - list_clients
+    - get_client_details
+  
+  user_management:
+    - list_users
+    - get_user_details
+  
+  invoice_management:
+    - list_invoices
+    - get_invoice_details
+    - list_recent_invoices
+    - list_unpaid_invoices
+    - get_invoice_summary

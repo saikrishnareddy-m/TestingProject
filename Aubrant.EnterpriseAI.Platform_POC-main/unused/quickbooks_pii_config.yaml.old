@@ -1,0 +1,37 @@
+# Simplified PII Configuration for QuickBooks (QBO)
+# Defines only levels and fields relevant to financial/accounting data
+
+pii_levels:
+  high:
+    fields:
+      - ssn
+      - tax_id
+      - bank_account_number
+      - credit_card_number
+      - routing_number
+      - api_key
+      - access_token
+      - refresh_token
+
+  medium:
+    fields:
+      - email
+      - phone_number
+      - billing_address
+      - shipping_address
+      - invoice_total
+      - payment_amount
+      - salary
+      - wages
+      - AllowIPNPayment
+      - PrimaryEmailAddr
+      - Address
+
+  # low:
+  #   fields:
+  #     - customer_name
+  #     - vendor_name
+  #     - company_name
+  #     - account_name
+  #     - department
+  #     - job_title

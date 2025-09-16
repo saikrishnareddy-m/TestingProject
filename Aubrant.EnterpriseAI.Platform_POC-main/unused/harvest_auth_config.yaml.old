@@ -1,0 +1,11 @@
+# Auth Config - Authentication and Connection details for Harvest MCP
+
+harvest:
+  instance:
+    name: "harvest_production"
+    service_type: "harvest"
+    spec_path: "./specs/harvest/"
+
+  authentication:
+    token: "${HARVEST_API_KEY}"      # Environment variable
+    account_id: "${HARVEST_ACCOUNT_ID}"

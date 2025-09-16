@@ -1,0 +1,23 @@
+# Capabilities Config - Tools, Prompts, and Resources for Harvest MCP
+
+harvest:
+  capabilities:
+    tools:
+      - get_time_entries
+      - get_projects
+      - get_clients
+      - get_users
+      - create_time_entry
+      - update_time_entry
+      - delete_time_entry
+
+    prompts:
+      - project_summary
+      - time_analysis
+      - client_report
+
+    resources:
+      - project_data
+      - time_tracking_data
+      - client_information
+      - user_profiles

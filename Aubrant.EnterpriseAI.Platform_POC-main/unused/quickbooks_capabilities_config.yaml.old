@@ -1,0 +1,26 @@
+# Capabilities Config - Tools, Prompts, and Resources for QuickBooks MCP
+
+qbo:
+  capabilities:
+    tools:
+      - get_invoices
+      - get_customers
+      - get_payments
+      - get_accounts
+      - get_vendors
+      - create_invoice
+      - update_invoice
+      - delete_invoice
+
+    prompts:
+      - customer_summary
+      - invoice_analysis
+      - revenue_report
+      - vendor_balance
+
+    resources:
+      - customer_data
+      - invoice_data
+      - payment_data
+      - account_data
+      - vendor_data

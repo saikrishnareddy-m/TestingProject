@@ -1,0 +1,16 @@
+{
+    "servers": [
+        {
+            "name": "quickbooks",
+            "url": "http://localhost:8001/mcp",
+            "description": "Handles accounting, invoices, customers, and bills.",
+            "intent_keywords": ["invoice", "customer", "bill", "payment", "expense", "account"]
+        },
+        {
+            "name": "harvest",
+            "url": "http://localhost:8002/mcp",
+            "description": "Handles time tracking, projects, tasks, and clients.",
+            "intent_keywords": ["time", "timer", "timesheet", "project", "task", "client"]
+        }
+    ]
+}

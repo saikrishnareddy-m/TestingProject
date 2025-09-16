@@ -1,0 +1,14 @@
+# Auth Config - Authentication and Connection details for QuickBooks MCP
+
+qbo:
+  instance:
+    name: "qbo_production"
+    service_type: "quickbooks"
+    spec_path: "./specs/qbo/"
+
+  authentication:
+    client_id: "${QBO_CLIENT_ID}"
+    client_secret: "${QBO_CLIENT_SECRET}"
+    realm_id: "${QBO_REALM_ID}"        # Company ID
+    access_token: "${QBO_ACCESS_TOKEN}"
+    refresh_token: "${QBO_REFRESH_TOKEN}"

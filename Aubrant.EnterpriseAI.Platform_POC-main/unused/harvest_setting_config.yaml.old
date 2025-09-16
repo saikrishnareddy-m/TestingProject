@@ -1,0 +1,19 @@
+# Settings Config - General settings for Harvest MCP
+
+harvest:
+  connection:
+    timeout: 30
+    retry_attempts: 3
+    retry_backoff: 2
+    rate_limits:
+      requests_per_minute: 100
+      burst_limit: 10
+
+  # features:
+  #   caching: true
+  #   cache_ttl: 300      # 5 minutes
+  #   real_time_sync: false
+
+  # data_processing:
+  #   pii_fields: ["user.name", "user.email", "client.name"]
+  #   sensitive_fields: ["hours", "billable_rate"]

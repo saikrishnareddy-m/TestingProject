@@ -1,0 +1,29 @@
+# Central RBAC Configuration
+# This file defines roles and their permitted tools for each MCP service.
+
+# The 'admin' role has wildcard access to all tools in all services.
+admin:
+  quickbooks: ["*"]
+  harvest: ["*"]
+
+# The 'finance' role has access to all QuickBooks tools and can view users in Harvest.
+finance:
+  quickbooks: ["*"]
+  harvest:
+    - list_users
+    - get_user_details
+    - list_invoices
+    - get_invoice_details
+    - get_invoice_summary
+
+# The 'employee' role has limited access, primarily for time tracking.
+employee:
+  quickbooks: [] # No access to any QuickBooks tools
+  harvest:
+    - list_time_entries
+    - create_time_entry
+    - start_timer
+    - stop_timer
+    - list_projects
+    - list_tasks
+    - get_unsubmitted_timesheets

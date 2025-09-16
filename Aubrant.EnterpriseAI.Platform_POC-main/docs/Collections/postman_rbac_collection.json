@@ -1,0 +1,293 @@
+{
+  "info": {
+    "name": "AI Enterprise Platform - RBAC Testing",
+    "description": "Test Role-Based Access Control for Harvest and QuickBooks MCP servers",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "harvest_base_url",
+      "value": "http://localhost:3000",
+      "description": "Harvest MCP Server URL"
+    },
+    {
+      "key": "qbo_base_url",
+      "value": "http://localhost:3001",
+      "description": "QuickBooks MCP Server URL"
+    }
+  ],
+  "item": [
+    {
+      "name": "Harvest MCP - RBAC Tests",
+      "description": "Test RBAC functionality for Harvest MCP server",
+      "item": [
+        {
+          "name": "Get User Permissions",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"get_user_permissions\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{harvest_base_url}}/mcp",
+              "host": [
+                "{{harvest_base_url}}"
+              ],
+              "path": [
+                "mcp"
+              ]
+            },
+            "description": "Get current user's permissions and access summary"
+          }
+        },
+        {
+          "name": "List Available Roles",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 2,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"list_available_roles\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{harvest_base_url}}/mcp",
+              "host": [
+                "{{harvest_base_url}}"
+              ],
+              "path": [
+                "mcp"
+              ]
+            },
+            "description": "List all available roles in the system"
+          }
+        },
+        {
+          "name": "List Time Entries (Allowed for most roles)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 3,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"list_time_entries\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{harvest_base_url}}/mcp",
+              "host": [
+                "{{harvest_base_url}}"
+              ],
+              "path": [
+                "mcp"
+              ]
+            },
+            "description": "Should work for management, employee, etc."
+          }
+        },
+        {
+          "name": "List Invoices (Restricted)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 4,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"list_invoices\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{harvest_base_url}}/mcp",
+              "host": [
+                "{{harvest_base_url}}"
+              ],
+              "path": [
+                "mcp"
+              ]
+            },
+            "description": "Only works for c_suite, senior_management, management, finance"
+          }
+        },
+        {
+          "name": "List Users (Highly Restricted)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 5,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"list_users\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{harvest_base_url}}/mcp",
+              "host": [
+                "{{harvest_base_url}}"
+              ],
+              "path": [
+                "mcp"
+              ]
+            },
+            "description": "Only works for c_suite, senior_management, hr"
+          }
+        }
+      ]
+    },
+    {
+      "name": "QuickBooks MCP - RBAC Tests",
+      "description": "Test RBAC functionality for QuickBooks MCP server",
+      "item": [
+        {
+          "name": "Get QBO User Permissions",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"get_qbo_user_permissions\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{qbo_base_url}}/mcp",
+              "host": [
+                "{{qbo_base_url}}"
+              ],
+              "path": [
+                "mcp"
+              ]
+            },
+            "description": "Get current user's QuickBooks permissions"
+          }
+        },
+        {
+          "name": "List Allowed Queries",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 2,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"get_allowed_queries\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{qbo_base_url}}/mcp",
+              "host": [
+                "{{qbo_base_url}}"
+              ],
+              "path": [
+                "mcp"
+              ]
+            },
+            "description": "Get list of queries allowed for current role"
+          }
+        },
+        {
+          "name": "Query Invoices (Finance/Management)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 3,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"quickbooks_query\",\n    \"arguments\": {\n      \"query\": \"Select * from Invoice\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{qbo_base_url}}/mcp",
+              "host": [
+                "{{qbo_base_url}}"
+              ],
+              "path": [
+                "mcp"
+              ]
+            },
+            "description": "Should work for finance, management, c_suite roles"
+          }
+        },
+        {
+          "name": "Query Customers (Sales/Finance)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 4,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"quickbooks_query\",\n    \"arguments\": {\n      \"query\": \"Select * from Customer\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{qbo_base_url}}/mcp",
+              "host": [
+                "{{qbo_base_url}}"
+              ],
+              "path": [
+                "mcp"
+              ]
+            },
+            "description": "Should work for sales, finance, management roles"
+          }
+        },
+        {
+          "name": "Validate Query Access",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 5,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"validate_query_access\",\n    \"arguments\": {\n      \"query\": \"Select * from Account\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{qbo_base_url}}/mcp",
+              "host": [
+                "{{qbo_base_url}}"
+              ],
+              "path": [
+                "mcp"
+              ]
+            },
+            "description": "Check if current role can access Account data"
+          }
+        }
+      ]
+    }
+  ]
+}
